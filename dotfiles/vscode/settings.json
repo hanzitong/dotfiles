@@ -82,5 +82,6 @@
     // "hediet.vscode-drawio.exportPath": "./"
     "mermaidChart.showGenerateDiagramCodeLens": false,
     "explorer.confirmDelete": false,
+    "raspberry-pi-pico.python3Path": "/bin/python3",
  
 }
