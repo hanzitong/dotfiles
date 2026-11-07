@@ -4,3 +4,6 @@
 # Personal Claude Code settings (command permission, etc)
 **/.claude/settings.local.json
 
+
+# clangd background index(Claude Code's clangd-lsp plugin made it)
+.cache/clangd/
