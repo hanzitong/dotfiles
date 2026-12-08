@@ -3,17 +3,30 @@
 Claude Code のフックに使うスクリプトの置き場所です。
 スクリプトの実体は `~/dotfiles/dotfiles/claude/hooks/` にあります。`setup_dotfiles.sh` が、`~/.claude/hooks/` に、1ファイルずつシンボリックリンクを作ります。
 
-## いまの状態: 登録済みだが、動かない
+## いまの状態: PC によって、動くかどうかが違う
 
 2つのスクリプトを、`~/.claude/settings.json`（実体は dotfiles の `settings.json`）にフックとして登録しています。
-ただし、社内の管理設定で `allowManagedHooksOnly` が true になっているため、動きません。
-この設定があると、組織が配るフックだけが動き、ユーザーの設定に書いたフックは無視されます。
-社内の管理設定で `allowManagedHooksOnly` が true でなくなると、登録したフックがそのまま動き出します。
+フックが動くかどうかは、PC の管理設定によって違います。
+
+- 社内の PC では、社内の管理設定で `allowManagedHooksOnly` が true になっているため、動きません。
+  この設定があると、組織が配るフックだけが動き、ユーザーの設定に書いたフックは無視されます。
+  社内の管理設定で `allowManagedHooksOnly` が true でなくなると、登録したフックがそのまま動き出します。
+- この管理設定がない PC（個人の PC など）では、登録したフックが動きます。
 
 | スクリプト | フックの種類 | 何をするか |
 |---|---|---|
 | `adr_session_context.py` | SessionStart | 開始時、`/clear` のあと、文脈の圧縮のあとに、プロジェクトの中の ADR のうち、状態が「採用」と「提案」のものの一覧を Claude に渡す |
 | `adr_lint.py` | PostToolUse（Edit、Write、MultiEdit、Bash） | Claude が ADR や INDEX.md を書き換えたあとに、書式を検査し、見つけた問題を Claude に返す |
+
+`settings.json` は、このほかに `code_edit_guard.py` を PreToolUse（Edit、Write、MultiEdit、NotebookEdit、Bash）に登録しています。
+ただし、`code_edit_guard.py` は、このリポジトリにありません。スクリプトがない PC では、このフックは何もしません。
+
+## settings.json でのスクリプトの指定
+
+- `settings.json` の各フックは、スクリプトを `$HOME/.claude/hooks/<スクリプト>` で指定します。
+  - 理由: `/home/<ユーザー名>/...` の絶対パスで書くと、ユーザー名の違う PC では、Claude Code がスクリプトを見つけられません。
+- 各フックのコマンドは、スクリプトがなければ、何もせずに終了コード 0 で終わります（`[ -f "$f" ] || exit 0`）。
+  - 理由: `python3` は、スクリプトのファイルがないと終了コード 2 で終わります。PreToolUse のフックが終了コード 2 を返すと、Claude Code はツールの実行を止めます。スクリプトが1つ欠けただけで、Edit や Bash がすべて止まってしまいます。
 
 ## ADR のディレクトリの見つけ方
 

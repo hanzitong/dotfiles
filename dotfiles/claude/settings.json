@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 /home/nachi_ai/.claude/hooks/adr_session_context.py",
+            "command": "f=\"$HOME/.claude/hooks/adr_session_context.py\"; [ -f \"$f\" ] || exit 0; python3 \"$f\"",
             "timeout": 10
           }
         ]
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 /home/nachi_ai/.claude/hooks/code_edit_guard.py",
+            "command": "f=\"$HOME/.claude/hooks/code_edit_guard.py\"; [ -f \"$f\" ] || exit 0; python3 \"$f\"",
             "timeout": 10
           }
         ]
@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 /home/nachi_ai/.claude/hooks/adr_lint.py",
+            "command": "f=\"$HOME/.claude/hooks/adr_lint.py\"; [ -f \"$f\" ] || exit 0; python3 \"$f\"",
             "timeout": 20
           }
         ]
