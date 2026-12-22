@@ -5,31 +5,39 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 /home/nachi_ai/.claude/hooks/adr_session_context.py",
+            "command": "python3 \"$HOME/.claude/hooks/adr_session_context.py\"",
             "timeout": 10
           }
         ]
       }
     ],
-    "PreToolUse": [
-      {
-        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 /home/nachi_ai/.claude/hooks/code_edit_guard.py",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
+    "PreToolUse": [],
     "PostToolUse": [
       {
         "matcher": "Edit|Write|MultiEdit|Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 /home/nachi_ai/.claude/hooks/adr_lint.py",
+            "if": "Edit(**/adr/**)",
+            "command": "python3 \"$HOME/.claude/hooks/adr_lint.py\"",
+            "timeout": 20
+          },
+          {
+            "type": "command",
+            "if": "Write(**/adr/**)",
+            "command": "python3 \"$HOME/.claude/hooks/adr_lint.py\"",
+            "timeout": 20
+          },
+          {
+            "type": "command",
+            "if": "Edit(**/ADR/**)",
+            "command": "python3 \"$HOME/.claude/hooks/adr_lint.py\"",
+            "timeout": 20
+          },
+          {
+            "type": "command",
+            "if": "Write(**/ADR/**)",
+            "command": "python3 \"$HOME/.claude/hooks/adr_lint.py\"",
             "timeout": 20
           }
         ]
@@ -38,10 +46,36 @@
   },
   "modelSettings": {
     "claude-fable-5-1": {
-      "effortLevel": "xhigh"
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
     },
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
     }
   },
   "theme": "dark-daltonized"
