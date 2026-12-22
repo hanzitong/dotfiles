@@ -14,7 +14,7 @@
         "*.xacro": "xml",
         "*.urdf": "xml"
     },
-    "python.defaultInterpreterPath": "/home/nachi/.local/bin/python3.11",
+    "python.defaultInterpreterPath": "${userHome}/.local/bin/python3.11",
     "redhat.telemetry.enabled": false,
     "github.copilot.enable": {
         "*": false,
@@ -29,5 +29,5 @@
         "scminput"
     ],
     "cursor.cpp.disableAutoComplete": true,
-    "clangd.path": "/home/nachi/.config/Cursor/User/globalStorage/llvm-vs-code-extensions.vscode-clangd/install/22.1.0/clangd_22.1.0/bin/clangd"
+    "clangd.path": "${userHome}/.config/Cursor/User/globalStorage/llvm-vs-code-extensions.vscode-clangd/install/22.1.0/clangd_22.1.0/bin/clangd"
 }

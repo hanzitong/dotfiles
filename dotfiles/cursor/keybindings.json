@@ -5,7 +5,7 @@
         "command": "workbench.action.focusFirstEditorGroup"
     },
     {
-        "key": "ctrl+t",
+        "key": "ctrl+b",
         "command": "workbench.action.terminal.focus",
         "when": "!terminalFocus"
     }

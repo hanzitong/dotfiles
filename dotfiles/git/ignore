@@ -1,4 +1,5 @@
 # This file is for setting which file to ignore over the all git repositories.
+# (global .gitignore)
 
 # Personal Claude Code settings (command permission, etc)
 **/.claude/settings.local.json
