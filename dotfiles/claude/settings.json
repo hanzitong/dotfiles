@@ -1,4 +1,5 @@
 {
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -78,6 +79,5 @@
       "autoCompactWindow": 1000000
     }
   },
-  "theme": "dark-daltonized",
-  "model": "opus"
+  "theme": "dark-daltonized"
 }
