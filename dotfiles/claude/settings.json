@@ -18,26 +18,26 @@
         "hooks": [
           {
             "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/adr_lint.py\"",
             "if": "Edit(**/adr/**)",
-            "command": "python3 \"$HOME/.claude/hooks/adr_lint.py\"",
             "timeout": 20
           },
           {
             "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/adr_lint.py\"",
             "if": "Write(**/adr/**)",
-            "command": "python3 \"$HOME/.claude/hooks/adr_lint.py\"",
             "timeout": 20
           },
           {
             "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/adr_lint.py\"",
             "if": "Edit(**/ADR/**)",
-            "command": "python3 \"$HOME/.claude/hooks/adr_lint.py\"",
             "timeout": 20
           },
           {
             "type": "command",
-            "if": "Write(**/ADR/**)",
             "command": "python3 \"$HOME/.claude/hooks/adr_lint.py\"",
+            "if": "Write(**/ADR/**)",
             "timeout": 20
           }
         ]
@@ -50,7 +50,7 @@
       "autoCompactWindow": 1000000
     },
     "claude-opus-5-5": {
-      "effortLevel": "high",
+      "effortLevel": "xhigh",
       "autoCompactWindow": "auto"
     },
     "claude-fable-5-2": {
@@ -78,5 +78,6 @@
       "autoCompactWindow": 1000000
     }
   },
-  "theme": "dark-daltonized"
+  "theme": "dark-daltonized",
+  "model": "opus"
 }
