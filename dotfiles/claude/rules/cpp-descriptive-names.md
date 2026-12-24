@@ -45,6 +45,10 @@
   - 例: `heartbeat_worker` → `send_heartbeats`、`log` → `log_message`。
   - 例外: 起動の入り口（`main`）と、言語やライブラリが名前を決めているもの。この例外は Claude の解釈であり、ユーザーには確かめていない。
 
+## 名前の先頭の `_`
+
+- 名前の先頭の `_` と、使える範囲の表し方は、`~/.claude/rules/cpp-private-names.md` に従う。
+
 ## レビュー
 
 - レビューで名前を確かめることは、`~/.claude/rules/code-review-names.md` に従う。
