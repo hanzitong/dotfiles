@@ -27,6 +27,8 @@ Claude Code のフックに使うスクリプトの置き場所です。
 
 ## いまの使い方: 手で実行する
 
+フックが動かないあいだは、ユーザーと Claude が、次のコマンドでスクリプトを手で実行します（ユーザーはターミナルで、Claude は Bash のツールで実行します）。
+
 ```bash
 # プロジェクトの中のすべての ADR のディレクトリを検査する
 python3 ~/.claude/hooks/adr_lint.py <プロジェクトのディレクトリ>
@@ -50,7 +52,7 @@ python3 ~/.claude/hooks/adr_session_context.py <プロジェクトのディレ�
 
 ## 検査の内容（adr_lint.py）
 
-adr スキル（`~/.claude/skills/adr/SKILL.md`）の決まりに合わせています。スキルの決まりを変えたら、このスクリプトも直します。
+`adr_lint.py` は、次の点を検査します。検査の内容は、adr スキル（`~/.claude/skills/adr/SKILL.md`）の決まりに合わせています。スキルの決まりを変えたら、このスクリプトも直します。
 
 - ADR のファイル名が、決まった形か
 - 1行目の題名が、決まった形か
