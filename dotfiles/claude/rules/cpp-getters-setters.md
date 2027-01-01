@@ -1,3 +1,8 @@
+---
+paths:
+  - "**/*.{cpp,cc,cxx,hpp,hh,hxx,h,ipp,tpp}"
+---
+
 # C++ の getter と setter（すべてのプロジェクトのためのルール）
 
 - getter や setter（private なメンバーを読み書きするだけのメソッド）を使っているコードは、見直しが要るものとして扱う。
