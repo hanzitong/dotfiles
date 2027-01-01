@@ -58,4 +58,7 @@ do
     fi
 done
 
+# Broken links to files that were moved or removed in the repo
+find "$HOME/.claude" -xtype l -lname "$CLAUDE_DOTFILES_DIR/*" -print -delete
+
 exit $EXIT_CODE
