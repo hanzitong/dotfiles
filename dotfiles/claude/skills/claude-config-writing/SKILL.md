@@ -12,6 +12,7 @@ description: Claude の設定のファイル（rules、skills、agents、CLAUDE.
   - Claude Code（ハーネス）が必ず実行する設定: フック、権限の `deny`。
 - 種類ごとに、Claude の文脈に読み込まれる量が違う（手順1の表）。
 - このユーザーは、設定のファイルの実体を dotfiles の `~/dotfiles/dotfiles/claude/` に置き、`~/.claude/` の下からシンボリックリンクで指している。
+- dotfiles で管理する設定のファイルは、すべて、個人用の PC で使うことを想定して作る。
 
 決まりの中身の一部は、下の表のルールに書いてある。このスキルとルールが食い違うときは、ルールを正とする。
 

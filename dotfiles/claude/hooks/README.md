@@ -3,10 +3,10 @@
 Claude Code のフックに使うスクリプトの置き場所です。
 スクリプトの実体は `~/dotfiles/dotfiles/claude/hooks/` にあります。`setup_dotfiles.sh`（PC）と `setup_claude_cloud.sh`（Claude Code のクラウドセッション）が、`~/.claude/hooks/` に、1ファイルずつシンボリックリンクを作ります。
 
-## 標準の使い方: フックとして自動で動かす
+## 使い方: フックとして自動で動かす
 
 2つのスクリプトは、Claude Code がフックとして自動で実行します。
-どの環境でも、同じ `~/.claude/settings.json`（実体は dotfiles の `settings.json`）にフックを登録しています。
+`~/.claude/settings.json`（実体は dotfiles の `settings.json`）にフックを登録しています。
 登録されているかどうかは、ユーザーが Claude Code で `/hooks` を実行して確かめます。
 
 | スクリプト | フックの種類 | 何をするか |
@@ -24,13 +24,9 @@ Claude Code のフックに使うスクリプトの置き場所です。
   - 理由: `backup` などには、古い書式のまま残した ADR の写しがあり、検査すると古い誤りを報告してしまうためです。
 - `adr_lint.py` は、フックとして動くとき、Edit や Write で書き換えたファイルのすぐ上のディレクトリだけを検査します。Bash のときは、コマンドに ADR の番号（`ADR-0000`）か `INDEX.md` が出てきたら、プロジェクトの中のすべての ADR のディレクトリを検査します。
 
-## 会社の環境だけの使い方: 手で実行する
+## 手で実行する
 
-会社の環境では、登録したフックが動かないので、スクリプトを手で実行します。
-会社の管理設定で `allowManagedHooksOnly` が true になっていると、Claude Code は、会社が配るフックだけを実行し、ユーザーの設定に書いたフックを無視します。
-登録を残していてもエラーにはならないので、`settings.json` を会社用に分ける必要はありません。
-
-会社の環境では、ユーザーと Claude が、次のコマンドでスクリプトを手で実行します（ユーザーはターミナルで、Claude は Bash のツールで実行します）。
+スクリプトは、手でも実行できます。ADR をまとめて検査したいときなどに、次のコマンドを使います。
 
 ```bash
 # プロジェクトの中のすべての ADR のディレクトリを検査する
@@ -43,15 +39,7 @@ python3 ~/.claude/hooks/adr_session_context.py <プロジェクトのディレ�
 
 `adr_lint.py` の終了コードは、問題がなければ 0、問題があれば 1、ADR のディレクトリが見つからなければ 2 です。
 
-フックの代わりに、Claude が次のスキルに従って、同じスクリプトを実行します。
-
-| スキル | 代わりをするフック | 実行するスクリプト |
-|---|---|---|
-| `adr-context` | SessionStart | `adr_session_context.py` |
-| `adr-lint` | PostToolUse | `adr_lint.py` |
-
 `adr_lint.py` の実行は、adr スキルの「書き終えたあとの確認」の節にも、`/adr-new` と `/adr-check` の手順にも入っています。
-スキルは Claude が従うことに頼るので、フックほど確実ではありません。
 
 ## 検査の内容（adr_lint.py）
 
@@ -77,4 +65,4 @@ python3 ~/.claude/hooks/adr_session_context.py <プロジェクトのディレ�
 ## 参考
 
 - フックの仕組み: https://code.claude.com/docs/en/hooks
-- 設定の項目（`allowManagedHooksOnly` など）: https://code.claude.com/docs/en/settings
+- 設定の項目: https://code.claude.com/docs/en/settings

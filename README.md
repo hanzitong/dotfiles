@@ -35,6 +35,7 @@ input_engine: Mozc(JP), default(US)
 # Claude Code (~/.claude)
 - managed in `dotfiles/claude/`: `settings.json`, `rules/`, `skills/<skill>/`, `agents/`, `output-styles/`, `hooks/` (`*.py` and `README.md`)
 - project-specific settings go to each project's own `.claude/`
+- all settings here assume personal PCs
 - `setup_dotfiles.sh` links these items one by one. Do not link the whole `~/.claude`:
   Claude Code writes credentials, history and caches there.
 - not managed: `.credentials.json`, `history.jsonl`, `sessions/`, `cache/`, `plugins/`, `agent-memory/`, `projects/`
