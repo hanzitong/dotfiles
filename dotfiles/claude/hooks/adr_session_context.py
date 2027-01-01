@@ -8,10 +8,10 @@ ADR のディレクトリ（ADR-*.md のファイルを直下に持つディレ�
 1つのプロジェクトに ADR のディレクトリがいくつあっても、ディレクトリごとに一覧を出す。
 ADR のディレクトリがないプロジェクトでは、何もしない。
 
-手で実行する（会社の環境での使い方。hooks-fallback スキルが使う）
+手で実行する
     python3 ~/.claude/hooks/adr_session_context.py <ディレクトリ> [<ディレクトリ> ...]
 
-フックとして使う（標準の使い方）
+フックとして使う
     引数なしで呼ぶと、標準入力から Claude Code のフックの JSON を読み、
     標準出力に JSON（hookSpecificOutput.additionalContext）を書く。SessionStart に登録する。
 """
