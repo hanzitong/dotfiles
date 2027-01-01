@@ -1,4 +1,4 @@
-// Cursor 用 keybindings (VSCode 用は dotfiles/vscode/keybindings.json)
+// Keybindings for Cursor (those for VS Code are in dotfiles/vscode/keybindings.json)
 [
     {
         "key": "ctrl+1",
