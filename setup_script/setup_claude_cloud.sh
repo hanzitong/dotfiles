@@ -15,6 +15,14 @@
 # Not linked here, unlike setup_dotfiles.sh:
 # - git, vim, tmux and VSCode settings: the cloud VM has its own git authentication and no editor.
 # - claude/settings.json: it sets the model and hooks for local machines.
+#
+# Why the items are linked one by one:
+# - Do not link the whole ~/.claude: Claude Code writes sessions, caches, etc. there,
+#   and they would end up in this public repo.
+# - Do not link the whole ~/.claude/skills: Claude saves the skills enabled on claude.ai
+#   in ~/.claude/skills/synced, and they would end up in this repo too.
+# - rules/, agents/, etc. could be linked as directories, but they are linked one by one
+#   in the same way as setup_dotfiles.sh.
 
 CLAUDE_DOTFILES_DIR=$HOME/dotfiles/dotfiles/claude
 if [ ! -d "$CLAUDE_DOTFILES_DIR" ]; then
