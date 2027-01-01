@@ -1,7 +1,7 @@
 # hooks/
 
 Claude Code のフックに使うスクリプトの置き場所です。
-スクリプトの実体は `~/dotfiles/dotfiles/claude/hooks/` にあります。`setup_dotfiles.sh`（PC）と `setup_claude_cloud.sh`（Claude Code のクラウドセッション）が、`~/.claude/hooks/` に、1ファイルずつシンボリックリンクを作ります。
+スクリプトの実体は `~/dotfiles/dotfiles/claude/hooks/` にあります。`setup_dotfiles.sh`（PC）と `setup_claude_cloud.sh`（Claude Code のクラウドセッション）が、`~/.claude/hooks/` に、シンボリックリンクを作ります。
 
 ## 使い方: フックとして自動で動かす
 
