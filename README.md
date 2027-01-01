@@ -34,6 +34,7 @@ input_engine: Mozc(JP), default(US)
 
 # Claude Code (~/.claude)
 - managed in `dotfiles/claude/`: `settings.json`, `rules/`, `skills/<skill>/`, `agents/`, `output-styles/`, `hooks/` (`*.py` and `README.md`)
+    - `rules/` is grouped into `cpp/`, `python/`, `markdown/` and `others/`. Rules common to all languages stay directly under `rules/`.
 - project-specific settings go to each project's own `.claude/`
 - all settings here assume personal PCs
 - `setup_dotfiles.sh` links these items one by one. Do not link the whole `~/.claude`:

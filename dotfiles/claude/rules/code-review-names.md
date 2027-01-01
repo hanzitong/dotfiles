@@ -1,7 +1,7 @@
 # コードのレビューで、名前を確かめる（すべてのプロジェクトのためのルール。言語に共通）
 
 - コードを点検するときは、名前も確かめる（ユーザーに頼まれたレビュー、`/code-review`、Claude が自分で書いたコードの見直しの、どれでも）。
-- 確かめる観点は、言語ごとのルールに書いてある（Python は `~/.claude/rules/python-descriptive-names.md`、C++ は `~/.claude/rules/cpp-descriptive-names.md`）。
+- 確かめる観点は、言語ごとのルールに書いてある（Python は `~/.claude/rules/python/python-descriptive-names.md`、C++ は `~/.claude/rules/cpp/cpp-descriptive-names.md`）。
 - 次の名前を見つけたら、ファイル、行、名前の案を添えて指摘する。
   - 一語だけの名前。略語だけの1語の名前（`cnt`、`res`）も含む（変数名は2語以上で作る。3〜4語以上は目指す目安であり、2語の名前は、それだけでは指摘しない）。
   - ソフトウェアエンジニアに通じる略語（`url`、`db`、`cnt`、`res` など）を使っていること自体は、指摘しない。
@@ -12,9 +12,9 @@
   - 動詞を含むのに、動作主か目的語の情報がない変数名（例: `skipped` → `skipped_lines_by_parser`）。
   - 名詞だけの変数名で、ほかの動作の主語になるか目的語になるかが分からず、能動か受動かの情報を足すと理解を助けるもの（例: `files` → `uploaded_files`）。
   - 何が真なのかが読み取れない真偽値の名前（例: `connected` → `db_is_connected`）。
-  - 語と語の間を `_` でつないでいない、変数名と関数名（クラス名などの型の名前は対象外。C++ で既存のプロジェクトが別の書き方で揃っているときは、`~/.claude/rules/cpp-descriptive-names.md` に従う）。
+  - 語と語の間を `_` でつないでいない、変数名と関数名（クラス名などの型の名前は対象外。C++ で既存のプロジェクトが別の書き方で揃っているときは、`~/.claude/rules/cpp/cpp-descriptive-names.md` に従う）。
   - Python で、1つのファイルの中でしか使わないのに、先頭に `_` がない関数と定数。
-  - C++ で、先頭に `_` がある名前と、途中に `__` がある名前（直し方は `~/.claude/rules/cpp-private-names.md` に従う）。
+  - C++ で、先頭に `_` がある名前と、途中に `__` がある名前（直し方は `~/.claude/rules/cpp/cpp-private-names.md` に従う）。
   - 型や、文脈で分かることを繰り返している、冗長な名前（例: `uploaded_files_list`）。
 - 名前を長くすることだけが目的の指摘はしない。
 - レビューでは、名前の指摘を、細かな指摘として後回しにしない。

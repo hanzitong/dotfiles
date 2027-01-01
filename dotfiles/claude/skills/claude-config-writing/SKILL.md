@@ -20,9 +20,9 @@ description: Claude の設定のファイル（rules、skills、agents、CLAUDE.
 
 | 話題 | ファイル |
 |---|---|
-| 理由の書き方、経緯を書かないこと | `~/.claude/rules/claude-config-reasons.md` |
-| 話題ごとにファイルを分けること | `~/.claude/rules/split-files-by-topic.md` |
-| 日本語の書き方 | `~/.claude/rules/japanese-document-style.md` |
+| 理由の書き方、経緯を書かないこと | `~/.claude/rules/markdown/claude-config-reasons.md` |
+| 話題ごとにファイルを分けること | `~/.claude/rules/markdown/split-files-by-topic.md` |
+| 日本語の書き方 | `~/.claude/rules/markdown/japanese-document-style.md` |
 | `settings.json` やスクリプトに書くコマンドの形 | `~/.claude/rules/simple-commands-in-files.md` |
 | スキルとエージェントに固有の決まり | `references/skills-and-agents.md` |
 | ルール、CLAUDE.md、フックに固有の決まり | `references/rules-and-hooks.md` |
@@ -56,6 +56,12 @@ Claude は、書き始める前に、書き足す内容に合う既存のファ�
    - 理由: 2つの指示が食い違うと、Claude は、どちらに従うかを、その場で任意に選ぶ。
 3. Claude は、新しいファイルを、dotfiles の下に作る。既存のファイルを直すときも、`~/.claude/` の下のシンボリックリンクではなく、dotfiles の下の実体のパスを Edit と Write に渡す。
    - 理由: `~/.claude/` に直接作ったファイルは、dotfiles の git に入らない。また、Edit と Write は、シンボリックリンクを通しての書き込みを断ることがある。
+4. Claude は、新しいルールを、`rules/` の下の、次の分類のディレクトリに作る。分類のディレクトリは、ルールが読み込まれる場面を変えないので、特定のファイルを扱うときだけ読み込ませるルールには、`paths:` を付ける。
+   - `cpp/`: C++ の決まり
+   - `python/`: Python の決まり
+   - `markdown/`: マークダウンの文書（ADR、Claude の設定のファイルなど）の決まり
+   - `others/`: どの分類にも当てはまらない決まり
+   - `rules/` の直下: 言語に共通する、コードとスクリプトの決まり
 
 ### 3. 書く
 
@@ -88,7 +94,7 @@ Claude は、ファイルを作ったとき、大きく書き足したときに�
 
 新しいファイルを作ったときは、Claude が、`~/.claude/` の下からのシンボリックリンクを張る。
 
-- ルール: `ln -s ~/dotfiles/dotfiles/claude/rules/<名前>.md ~/.claude/rules/<名前>.md`
+- ルール: `ln -s ~/dotfiles/dotfiles/claude/rules/<分類>/<名前>.md ~/.claude/rules/<分類>/<名前>.md`（分類のディレクトリがなければ、先に作る。直下に置くルールでは、`<分類>/` を省く）
 - スキル: `ln -s ~/dotfiles/dotfiles/claude/skills/<名前> ~/.claude/skills/<名前>`
 - エージェント: `ln -s ~/dotfiles/dotfiles/claude/agents/<名前>.md ~/.claude/agents/<名前>.md`
 

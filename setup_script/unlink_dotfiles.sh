@@ -57,8 +57,12 @@ done
 
 # Unlink the same Claude Code items that setup_dotfiles.sh linked.
 CLAUDE_DOTFILES_DIR=$HOME/dotfiles/dotfiles/claude
+
+# globstar: make ** in rules/**/*.md match the rules in subdirectories (rules/cpp/, etc.)
+# as well as the rules directly under rules/
+shopt -s globstar
 echo "==== Start unlinking Claude Code settings (${CLAUDE_DOTFILES_DIR})"
-for claude_source_path in "$CLAUDE_DOTFILES_DIR"/CLAUDE.md "$CLAUDE_DOTFILES_DIR"/settings.json "$CLAUDE_DOTFILES_DIR"/rules/*.md "$CLAUDE_DOTFILES_DIR"/skills/* "$CLAUDE_DOTFILES_DIR"/agents/*.md "$CLAUDE_DOTFILES_DIR"/output-styles/*.md "$CLAUDE_DOTFILES_DIR"/hooks/*.py "$CLAUDE_DOTFILES_DIR"/hooks/README.md
+for claude_source_path in "$CLAUDE_DOTFILES_DIR"/CLAUDE.md "$CLAUDE_DOTFILES_DIR"/settings.json "$CLAUDE_DOTFILES_DIR"/rules/**/*.md "$CLAUDE_DOTFILES_DIR"/skills/* "$CLAUDE_DOTFILES_DIR"/agents/*.md "$CLAUDE_DOTFILES_DIR"/output-styles/*.md "$CLAUDE_DOTFILES_DIR"/hooks/*.py "$CLAUDE_DOTFILES_DIR"/hooks/README.md
 do
     claude_relative_path=${claude_source_path#"$CLAUDE_DOTFILES_DIR"/}
     unlink "$HOME/.claude/$claude_relative_path"
@@ -69,3 +73,11 @@ do
     fi
 done
 
+
+# Clean up what the loop above cannot find from the files in the repo.
+if [ -d "$HOME/.claude/rules" ]; then
+    # Broken links to rules that were moved or removed in the repo
+    find "$HOME/.claude/rules" -xtype l -lname "$CLAUDE_DOTFILES_DIR/rules/*" -print -delete
+    # Subdirectories that became empty
+    find "$HOME/.claude/rules" -mindepth 1 -type d -empty -delete
+fi

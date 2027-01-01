@@ -49,6 +49,13 @@ for %%D in (rules agents output-styles) do (
     )
 )
 
+rem Rules are also grouped into subdirectories, such as rules\cpp (one level deep).
+for /D %%D in ("%CLAUDE_SOURCE%\rules\*") do (
+    for %%F in ("%%~fD\*.md") do (
+        if exist "%%~fF" call :link "%%~fF" "%CLAUDE_DIR%\rules\%%~nxD\%%~nxF"
+    )
+)
+
 for /D %%D in ("%CLAUDE_SOURCE%\skills\*") do (
     call :link "%%~fD" "%CLAUDE_DIR%\skills\%%~nxD" /D
 )
