@@ -1,6 +1,6 @@
 # 先回り解説で説明しない項目（ユーザーがすでに知っている項目）
 
-このファイルは、`~/.claude/rules/others/proactive-explanation.md` が参照する一覧である。ユーザーがすでに知っている関数、文法、コマンドを並べる。Claude は、ここに載っている項目を、先回り解説で説明しない。
+このファイルは、`~/.claude/rules/others/proactive-explanation.md` が参照する一覧である。
 
 Claude は、ユーザーが「それは知っている」と言った項目を、`- 項目（言語）` の形で、1項目を1行で足す（例: `- add_library（CMake）`）。
 
