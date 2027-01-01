@@ -35,8 +35,9 @@ input_engine: Mozc(JP), default(US)
 # Claude Code (~/.claude)
 - managed in `dotfiles/claude/`: `settings.json`, `rules/`, `skills/<skill>/`, `agents/`, `output-styles/`, `hooks/` (`*.py` and `README.md`)
 - project-specific settings go to each project's own `.claude/`
-- these settings are made for personal use. The same files are also used at the company; do not make a company version
-    - hooks are always registered in `settings.json` in the normal way
+- all settings here assume personal PCs. The same files are also used at the company, which is treated as an exception;
+  do not make a company version
+    - hooks are always registered in `settings.json` in the normal way, even when they are added at the company
     - the company's managed settings may block hooks. Only then, Claude uses the `hooks-fallback` skill,
       which manually runs the scripts defined in the hooks (see `dotfiles/claude/hooks/README.md`)
 - `setup_dotfiles.sh` links these items one by one. Do not link the whole `~/.claude`:
