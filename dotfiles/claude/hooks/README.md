@@ -3,19 +3,10 @@
 Claude Code のフックに使うスクリプトの置き場所です。
 スクリプトの実体は `~/dotfiles/dotfiles/claude/hooks/` にあります。`setup_dotfiles.sh`（PC）と `setup_claude_cloud.sh`（Claude Code のクラウドセッション）が、`~/.claude/hooks/` に、1ファイルずつシンボリックリンクを作ります。
 
-## スクリプトの動かし方の方針
-
-Claude Code が、どの環境でも、まずスクリプトをフックとして実行しようとします。会社の管理設定がフックの実行を止めたときだけ、Claude が、会社の環境のための `hooks-fallback` スキルで同じスクリプトを実行します。
-
-| 環境 | フック | スクリプトを実行するもの |
-|---|---|---|
-| 自分の PC、自分のクラウドセッション | 動く | Claude Code（フックとして自動で実行する） |
-| 会社の環境 | 会社の管理設定が止める | Claude（`hooks-fallback` スキルに従って実行する） |
-
-## 標準の使い方: フックとして自動で動かす
+## 使い方: フックとして自動で動かす
 
 2つのスクリプトは、Claude Code がフックとして自動で実行します。
-どの環境でも、同じ `~/.claude/settings.json`（実体は dotfiles の `settings.json`）にフックを登録しています。
+`~/.claude/settings.json`（実体は dotfiles の `settings.json`）にフックを登録しています。
 登録されているかどうかは、ユーザーが Claude Code で `/hooks` を実行して確かめます。
 
 | スクリプト | フックの種類 | 何をするか |
@@ -33,15 +24,9 @@ Claude Code が、どの環境でも、まずスクリプトをフックとし�
   - 理由: `backup` などには、古い書式のまま残した ADR の写しがあり、検査すると古い誤りを報告してしまうためです。
 - `adr_lint.py` は、フックとして動くとき、Edit や Write で書き換えたファイルのすぐ上のディレクトリだけを検査します。Bash のときは、コマンドに ADR の番号（`ADR-0000`）か `INDEX.md` が出てきたら、プロジェクトの中のすべての ADR のディレクトリを検査します。
 
-## 会社の環境だけの使い方: hooks-fallback スキルで実行する
+## 手で実行する
 
-会社の環境では、登録したフックが動かないので、Claude が `hooks-fallback` スキルに従って、フックと同じスクリプトを実行します。
-会社の管理設定で `allowManagedHooksOnly` が true になっていると、Claude Code は、会社が配るフックだけを実行し、ユーザーの設定に書いたフックを無視します。
-登録を残していてもエラーにはならないので、`settings.json` を会社用に分ける必要はありません。
-
-Claude は、「[ADR の一覧]」で始まる文が会話にあるかどうかで、フックが動いたかを見分けます。この文は、`adr_session_context.py` が、ADR のあるプロジェクトで動いたときに出力します。
-
-スキルが実行するコマンドは、次のとおりです。ユーザーも、ターミナルで同じコマンドを実行できます。
+スクリプトは、手でも実行できます。ADR をまとめて検査したいときなどに、次のコマンドを使います。
 
 ```bash
 # プロジェクトの中のすべての ADR のディレクトリを検査する
@@ -54,10 +39,7 @@ python3 ~/.claude/hooks/adr_session_context.py <プロジェクトのディレ�
 
 `adr_lint.py` の終了コードは、問題がなければ 0、問題があれば 1、ADR のディレクトリが見つからなければ 2 です。
 
-会社の環境でフックを足すときも、個人用の PC で使うことを想定して、ふだんどおり `settings.json` に登録します。そのうえで、スクリプトを手動で実行する手順を、`hooks-fallback` スキルに足します。
-
 `adr_lint.py` の実行は、adr スキルの「書き終えたあとの確認」の節にも、`/adr-new` と `/adr-check` の手順にも入っています。
-スキルは Claude が従うことに頼るので、フックほど確実ではありません。
 
 ## 検査の内容（adr_lint.py）
 
@@ -83,4 +65,4 @@ python3 ~/.claude/hooks/adr_session_context.py <プロジェクトのディレ�
 ## 参考
 
 - フックの仕組み: https://code.claude.com/docs/en/hooks
-- 設定の項目（`allowManagedHooksOnly` など）: https://code.claude.com/docs/en/settings
+- 設定の項目: https://code.claude.com/docs/en/settings
