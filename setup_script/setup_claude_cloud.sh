@@ -14,7 +14,9 @@
 #
 # Not linked here, unlike setup_dotfiles.sh:
 # - git, vim, tmux and VSCode settings: the cloud VM has its own git authentication and no editor.
-# - claude/settings.json: it sets the model and hooks for local machines.
+#
+# claude/settings.json is the same file as on local machines, so that the hooks are registered here too.
+# Its other settings, such as the model, also apply to cloud sessions.
 #
 # Why the items are linked one by one:
 # - Do not link the whole ~/.claude: Claude Code writes sessions, caches, etc. there,
@@ -32,7 +34,7 @@ fi
 
 EXIT_CODE=0
 echo "==== Start making symlink of Claude Code settings (${CLAUDE_DOTFILES_DIR})"
-for claude_source_path in "$CLAUDE_DOTFILES_DIR"/CLAUDE.md "$CLAUDE_DOTFILES_DIR"/rules/*.md "$CLAUDE_DOTFILES_DIR"/skills/* "$CLAUDE_DOTFILES_DIR"/agents/*.md "$CLAUDE_DOTFILES_DIR"/output-styles/*.md "$CLAUDE_DOTFILES_DIR"/hooks/*.py "$CLAUDE_DOTFILES_DIR"/hooks/README.md
+for claude_source_path in "$CLAUDE_DOTFILES_DIR"/CLAUDE.md "$CLAUDE_DOTFILES_DIR"/settings.json "$CLAUDE_DOTFILES_DIR"/rules/*.md "$CLAUDE_DOTFILES_DIR"/skills/* "$CLAUDE_DOTFILES_DIR"/agents/*.md "$CLAUDE_DOTFILES_DIR"/output-styles/*.md "$CLAUDE_DOTFILES_DIR"/hooks/*.py "$CLAUDE_DOTFILES_DIR"/hooks/README.md
 do
     # Skip a file or glob pattern that does not exist in the repo
     if [ ! -e "$claude_source_path" ]; then
