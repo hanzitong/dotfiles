@@ -25,7 +25,7 @@ description: Python のコードを書くとき、直すとき、レビューす
 | 変数と関数の名前（Python に固有） | `~/.claude/rules/python/python-descriptive-names.md` |
 | ファイルの中だけで使う関数と定数の先頭の `_` | `~/.claude/rules/python/python-private-names.md` |
 | 中身が1行だけの関数（言語に共通） | `~/.claude/rules/no-one-line-functions.md` |
-| コメントの言語（言語に共通） | `~/.claude/rules/code-comments.md` |
+| ソースコードを英語で書くこと（言語に共通） | `~/.claude/rules/source-code-language.md` |
 | 型ヒント | `~/.claude/rules/python/python-type-hints.md` |
 | docstring | `~/.claude/rules/python/python-docstrings.md` |
 | コードのレビュー（言語に共通） | `~/.claude/rules/code-review.md` |
