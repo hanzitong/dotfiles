@@ -21,11 +21,11 @@ description: Python のコードを書くとき、直すとき、レビューす
 
 | 話題 | ルールファイル |
 |---|---|
-| 変数と関数の名前 | `~/.claude/rules/python-descriptive-names.md` |
-| ファイルの中だけで使う関数と定数の先頭の `_` | `~/.claude/rules/python-private-names.md` |
-| 中身が1行だけの関数 | `~/.claude/rules/python-no-one-line-functions.md` |
-| 型ヒント | `~/.claude/rules/python-type-hints.md` |
-| docstring | `~/.claude/rules/python-docstrings.md` |
+| 変数と関数の名前 | `~/.claude/rules/python/python-descriptive-names.md` |
+| ファイルの中だけで使う関数と定数の先頭の `_` | `~/.claude/rules/python/python-private-names.md` |
+| 中身が1行だけの関数 | `~/.claude/rules/python/python-no-one-line-functions.md` |
+| 型ヒント | `~/.claude/rules/python/python-type-hints.md` |
+| docstring | `~/.claude/rules/python/python-docstrings.md` |
 | レビューで名前を確かめること（言語に共通） | `~/.claude/rules/code-review-names.md` |
 | コードを書き換えてよいか、書き換える前の確認 | プロジェクトのルールとスキル（プロジェクトの `.claude/`） |
 

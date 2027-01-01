@@ -52,7 +52,7 @@ paths:
 
 ## 名前の先頭の `_`
 
-- 名前の先頭の `_` と、使える範囲の表し方は、`~/.claude/rules/cpp-private-names.md` に従う。
+- 名前の先頭の `_` と、使える範囲の表し方は、`~/.claude/rules/cpp/cpp-private-names.md` に従う。
 
 ## レビュー
 

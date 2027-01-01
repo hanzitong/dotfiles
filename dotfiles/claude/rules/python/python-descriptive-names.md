@@ -5,7 +5,7 @@ paths:
 
 # Python の変数と関数の名前（すべてのプロジェクトのためのルール）
 
-ユーザーが「命名規則」と言うときは、このファイルと `~/.claude/rules/python-private-names.md` に書いたことを指す。目的は、可読性である。中でも、次の3つを指す。
+ユーザーが「命名規則」と言うときは、このファイルと `~/.claude/rules/python/python-private-names.md` に書いたことを指す。目的は、可読性である。中でも、次の3つを指す。
 
 - 変数名に動詞を使うなら、動作主と目的語の情報を入れる。
 - 名詞だけの変数名なら、ほかの動作の主語になるか目的語になるかに応じて、能動か受動かの情報を入れる（理解を助けるとき）。
@@ -56,7 +56,7 @@ paths:
 - スレッドの本体や、ログを出す関数も、できるだけ動詞と目的語の形にする。名詞の形（`〜_worker`）や、動詞だけの形にしない。
   - 例: `_heartbeat_worker` → `_send_heartbeats`、`_download_worker` → `_download_attachments`、`_log` → `_log_message`。
   - 例外: 起動の入り口（`main`）と、言語やフレームワークが名前を決めているもの（`__init__` など）。この例外は Claude の解釈であり、ユーザーには確かめていない。
-- ファイルの中だけで使う関数の先頭の `_` は、`~/.claude/rules/python-private-names.md` に従う。
+- ファイルの中だけで使う関数の先頭の `_` は、`~/.claude/rules/python/python-private-names.md` に従う。
 
 ## レビュー
 
