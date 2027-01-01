@@ -14,6 +14,11 @@ Claude Code のフックに使うスクリプトの置き場所です。
 | `adr_session_context.py` | SessionStart | 開始時、`/clear` のあと、文脈の圧縮のあとに、プロジェクトの中の ADR のうち、状態が「採用」と「提案」のものの一覧を Claude に渡す |
 | `adr_lint.py` | PostToolUse（Edit、Write、MultiEdit、Bash） | Claude が ADR や INDEX.md を書き換えたあとに、書式を検査し、見つけた問題を Claude に返す |
 
+`settings.json` には、`~/dotfiles/setup_script/update_claude_cloud.sh` も SessionStart のフックとして登録しています。このスクリプトは、クラウドのセッションの開始時と再開時に、`~/dotfiles` を pull し、`~/.claude/` の下のリンクを張り直します。PC では何もしません。会社の環境で手動で実行する必要もありません。
+
+- 理由: クラウドの環境は、セットアップスクリプトを実行したあとの状態を使い回すので、`~/dotfiles` が古いままになるためです。
+- `hooks/` ではなく `setup_script/` に置くのは、`setup_claude_cloud.sh` と組で使うためです。
+
 ## ADR のディレクトリの見つけ方
 
 2つのスクリプトは、ADR の置き場所を決め打ちしません。どのプロジェクトでも、同じスクリプトを使えます。
