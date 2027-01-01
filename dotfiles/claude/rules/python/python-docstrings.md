@@ -3,7 +3,7 @@ paths:
   - "**/*.py"
 ---
 
-# Python の docstring（すべてのプロジェクトのためのルール）
+# Python の docstring
 
 - すべての関数、メソッド、クラスに、docstring を書く。
 - docstring には、まず、その関数やクラスの **目的** を書く。目的を明記することが、最も大事である。
@@ -27,5 +27,3 @@ paths:
       in a row fail, so that one dropped packet does not trigger a failover.
       '''
   ```
-
-- コードのレビューで、docstring のない関数やクラス、目的が書かれていない docstring を見つけたら、ファイル、行、目的の案を添えて指摘する。
