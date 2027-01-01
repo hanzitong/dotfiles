@@ -1,6 +1,9 @@
 ---
 name: hooks-fallback
 description: 会社の環境で、フックの代わりに、フックと同じスクリプトを Claude が実行する。会社の管理設定（allowManagedHooksOnly）が、ユーザーのフックの実行を制限しているときに使う。ADR（ADR-*.md）のあるプロジェクトで、「[ADR の一覧]」で始まる文が会話にないまま、アーキテクチャの相談、設計の変更、ADR や INDEX.md の編集を始めるときに使う。ユーザーに「フックが動かない」「フックの代わりに実行して」と言われたときにも使う。settings.json にフックを足したときに、そのスクリプトを手動で実行する手順をこのスキルに足すためにも使う。
+allowed-tools:
+  - Bash(python3 ~/.claude/hooks/adr_session_context.py *)
+  - Bash(python3 ~/.claude/hooks/adr_lint.py *)
 ---
 
 # 会社の環境で、フックと同じスクリプトを手動で実行する
@@ -12,6 +15,9 @@ description: 会社の環境で、フックの代わりに、フックと同じ�
 - フックは、`~/.claude/settings.json` に登録されている（すべての環境で同じファイルを使う）。
 - 会社の管理設定で `allowManagedHooksOnly` が `true` になっていると、Claude Code は、会社が配るフックだけを実行し、`~/.claude/settings.json` のフックを無視する。
 - スクリプトの実体は `~/.claude/hooks/` にあり、引数にディレクトリを渡すと、フックがなくても動く。
+- このスキルの frontmatter の `allowed-tools` が、手順のコマンドを、ユーザーの承認なしで実行することを許す。
+  - Claude は、手順のコマンドを、書いてある形のまま実行する（`python3 ~/.claude/hooks/<スクリプト> <ディレクトリ>`）。
+  - 理由: `allowed-tools` の規則は、コマンドの文字列の先頭で合うかを見る。`cd <ディレクトリ> && python3 ...` や `$HOME` を使う形にすると、規則に合わず、承認を求められる。
 
 ## フックが動いているかを見分ける
 
@@ -48,3 +54,5 @@ Claude は、会話に「[ADR の一覧]」で始まる文があるかどうか�
 2. Claude が、そのスクリプトを、引数にディレクトリを渡して手動でも実行できるように作る。
 3. Claude が、そのスクリプトを手動で実行する手順を、このスキルに足す。
    - 理由: このスキルに手順がないスクリプトは、会社の環境では一度も実行されない。
+4. Claude が、手順に書いたコマンドを、このスキルの frontmatter の `allowed-tools` に `Bash(python3 ~/.claude/hooks/<スクリプト> *)` の形で足す。
+   - 理由: `allowed-tools` に足さないと、ユーザーが、実行のたびに承認しなければならない。
