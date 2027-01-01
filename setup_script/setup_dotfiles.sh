@@ -72,8 +72,12 @@ done
 # Rules, skills, agents, output styles and hook scripts are found by glob,
 # so a new file added to the repo is linked without editing this script.
 CLAUDE_DOTFILES_DIR=$HOME/dotfiles/dotfiles/claude
+
+# globstar: make ** in rules/**/*.md match the rules in subdirectories (rules/cpp/, etc.)
+# as well as the rules directly under rules/
+shopt -s globstar
 echo "==== Start making symlink of Claude Code settings (${CLAUDE_DOTFILES_DIR})"
-for claude_source_path in "$CLAUDE_DOTFILES_DIR"/CLAUDE.md "$CLAUDE_DOTFILES_DIR"/settings.json "$CLAUDE_DOTFILES_DIR"/rules/*.md "$CLAUDE_DOTFILES_DIR"/skills/* "$CLAUDE_DOTFILES_DIR"/agents/*.md "$CLAUDE_DOTFILES_DIR"/output-styles/*.md "$CLAUDE_DOTFILES_DIR"/hooks/*.py "$CLAUDE_DOTFILES_DIR"/hooks/README.md
+for claude_source_path in "$CLAUDE_DOTFILES_DIR"/CLAUDE.md "$CLAUDE_DOTFILES_DIR"/settings.json "$CLAUDE_DOTFILES_DIR"/rules/**/*.md "$CLAUDE_DOTFILES_DIR"/skills/* "$CLAUDE_DOTFILES_DIR"/agents/*.md "$CLAUDE_DOTFILES_DIR"/output-styles/*.md "$CLAUDE_DOTFILES_DIR"/hooks/*.py "$CLAUDE_DOTFILES_DIR"/hooks/README.md
 do
     claude_relative_path=${claude_source_path#"$CLAUDE_DOTFILES_DIR"/}
     mkdir -p "$(dirname "$HOME/.claude/$claude_relative_path")"

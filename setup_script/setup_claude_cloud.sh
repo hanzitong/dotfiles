@@ -32,9 +32,13 @@ if [ ! -d "$CLAUDE_DOTFILES_DIR" ]; then
     exit 1
 fi
 
+# globstar: make ** in rules/**/*.md match the rules in subdirectories (rules/cpp/, etc.)
+# as well as the rules directly under rules/
+shopt -s globstar
+
 EXIT_CODE=0
 echo "==== Start making symlink of Claude Code settings (${CLAUDE_DOTFILES_DIR})"
-for claude_source_path in "$CLAUDE_DOTFILES_DIR"/CLAUDE.md "$CLAUDE_DOTFILES_DIR"/settings.json "$CLAUDE_DOTFILES_DIR"/rules/*.md "$CLAUDE_DOTFILES_DIR"/skills/* "$CLAUDE_DOTFILES_DIR"/agents/*.md "$CLAUDE_DOTFILES_DIR"/output-styles/*.md "$CLAUDE_DOTFILES_DIR"/hooks/*.py "$CLAUDE_DOTFILES_DIR"/hooks/README.md
+for claude_source_path in "$CLAUDE_DOTFILES_DIR"/CLAUDE.md "$CLAUDE_DOTFILES_DIR"/settings.json "$CLAUDE_DOTFILES_DIR"/rules/**/*.md "$CLAUDE_DOTFILES_DIR"/skills/* "$CLAUDE_DOTFILES_DIR"/agents/*.md "$CLAUDE_DOTFILES_DIR"/output-styles/*.md "$CLAUDE_DOTFILES_DIR"/hooks/*.py "$CLAUDE_DOTFILES_DIR"/hooks/README.md
 do
     # Skip a file or glob pattern that does not exist in the repo
     if [ ! -e "$claude_source_path" ]; then
